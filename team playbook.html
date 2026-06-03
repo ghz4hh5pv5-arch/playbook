@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Playbook — Александр · Глеб · Юлия</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --ink2: #3a3a3a;
+  --ink3: #6a6a6a;
+  --ink4: #9a9a9a;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e0d9cc;
+  --line: #d4cdc0;
+  --line2: #c4bdb0;
+  --gold: #8b6914;
+  --gold2: #b8870a;
+  --green: #1a5c2e;
+  --green2: #2a7a40;
+  --red: #7a1a1a;
+  --blue: #1a2a5c;
+  --blue2: #2a3a7a;
+  --accent: #c4832a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  position: fixed; top:0; left:0; bottom:0; width:260px;
+  background: var(--ink);
+  display:flex; flex-direction:column;
+  z-index:100; overflow-y:auto;
+  border-right: 1px solid #333;
+}
+.sb-header {
+  padding: 28px 22px 20px;
+  border-bottom: 1px solid #2a2a2a;
+}
+.sb-logo {
+  font-family:'DM Mono',monospace; font-size:9px; color:#666;
+  letter-spacing:3px; text-transform:uppercase; margin-bottom:10px;
+}
+.sb-title {
+  font-family:'Cormorant Garamond',serif; font-size:18px;
+  color:#f0ead8; font-weight:400; line-height:1.3;
+}
+.sb-sub { font-size:11px; color:#555; margin-top:6px; font-family:'DM Mono',monospace; }
+
+/* team badges */
+.team-strip {
+  display:flex; gap:6px; padding:14px 22px;
+  border-bottom:1px solid #222;
+}
+.tbadge {
+  flex:1; text-align:center; padding:7px 4px;
+  border-radius:2px; font-size:9px; font-family:'DM Mono',monospace;
+  letter-spacing:1px; text-transform:uppercase; cursor:pointer;
+  transition:all 0.2s;
+}
+.tbadge.alex { background:#1a2a1a; color:#4a8a5a; border:1px solid #2a4a2a; }
+.tbadge.gleb { background:#1a1a2a; color:#4a5a8a; border:1px solid #2a2a4a; }
+.tbadge.yulia { background:#2a1a1a; color:#8a4a3a; border:1px solid #4a2a2a; }
+.tbadge:hover { filter:brightness(1.3); }
+
+/* progress */
+.sb-progress { padding:12px 22px; border-bottom:1px solid #222; }
+.sp-label { font-size:9px; color:#555; font-family:'DM Mono',monospace; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; display:flex; justify-content:space-between; }
+.sp-bar { height:2px; background:#2a2a2a; border-radius:1px; }
+.sp-fill { height:100%; background:linear-gradient(90deg,#8b6914,#c4832a); border-radius:1px; transition:width 0.5s; width:5%; }
+
+/* nav */
+.nav-group { padding:8px 0; border-bottom:1px solid #1a1a1a; }
+.nav-group-label { padding:6px 22px 4px; font-size:8px; color:#444; letter-spacing:3px; text-transform:uppercase; font-family:'DM Mono',monospace; }
+.nav-item {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 22px; cursor:pointer; transition:all 0.15s;
+  border-left:2px solid transparent;
+}
+.nav-item:hover { background:#111; color:#c4832a; border-left-color:#333; }
+.nav-item.active { background:#111; border-left-color:#8b6914; color:#d4a060; }
+.nav-tag {
+  font-family:'DM Mono',monospace; font-size:9px; color:#444;
+  min-width:22px;
+}
+.nav-item.active .nav-tag { color:#8b6914; }
+.nav-text { font-size:12px; color:#888; line-height:1.3; flex:1; }
+.nav-item.active .nav-text, .nav-item:hover .nav-text { color:inherit; }
+.nav-check {
+  width:12px; height:12px; border:1px solid #333; border-radius:2px;
+  font-size:8px; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.nav-check.done { background:#1a5c2e; border-color:#1a5c2e; color:#6ddc94; }
+
+/* notes */
+.sb-notes { padding:14px 16px; border-top:1px solid #1a1a1a; margin-top:auto; }
+.sn-label { font-size:8px; color:#444; font-family:'DM Mono',monospace; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+.sn-ta { width:100%; background:#111; border:1px solid #2a2a2a; border-radius:2px; padding:8px 10px; color:#888; font-size:11px; font-family:'DM Mono',monospace; resize:vertical; min-height:70px; outline:none; }
+.sn-ta:focus { border-color:#8b6914; color:#ccc; }
+.sn-ta::placeholder { color:#333; }
+.btn-exp { width:100%; margin-top:6px; padding:6px; background:transparent; border:1px solid #333; color:#555; font-size:9px; letter-spacing:2px; text-transform:uppercase; font-family:'DM Mono',monospace; cursor:pointer; border-radius:2px; transition:all 0.2s; }
+.btn-exp:hover { border-color:#8b6914; color:#8b6914; }
+
+/* ── MAIN ── */
+#main { margin-left:260px; }
+#topbar {
+  position:sticky; top:0; background:rgba(245,240,232,0.97);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+  padding:10px 48px; display:flex; align-items:center; justify-content:space-between;
+  z-index:50;
+}
+.tb-title { font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--ink); font-style:italic; }
+.tb-right { display:flex; gap:8px; align-items:center; }
+.tb-btn { padding:5px 14px; background:transparent; border:1px solid var(--line2); color:var(--ink3); font-size:11px; cursor:pointer; border-radius:2px; font-family:'DM Mono',monospace; transition:all 0.15s; }
+.tb-btn:hover { border-color:var(--gold); color:var(--gold); }
+.done-btn { border-color:var(--green); color:var(--green); }
+.done-btn:hover, .done-btn.done { background:var(--green); color:#fff; border-color:var(--green); }
+
+#content { padding:52px 64px 80px; max-width:960px; }
+.section { display:none; animation:fadeIn 0.3s ease; }
+.section.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── TYPOGRAPHY ── */
+.eyebrow { font-family:'DM Mono',monospace; font-size:9px; color:var(--gold); letter-spacing:4px; text-transform:uppercase; margin-bottom:10px; }
+.page-title { font-family:'Cormorant Garamond',serif; font-size:42px; color:var(--ink); line-height:1.1; margin-bottom:10px; font-weight:300; }
+.page-title em { font-style:italic; color:var(--gold); }
+.page-sub { font-size:14px; color:var(--ink3); max-width:580px; line-height:1.8; margin-bottom:36px; }
+h2 { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--ink); margin:40px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line); font-weight:400; }
+h3 { font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600; color:var(--gold); margin:24px 0 8px; text-transform:uppercase; letter-spacing:2px; }
+h4 { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; color:var(--ink); margin:16px 0 6px; }
+p { color:var(--ink2); margin-bottom:12px; line-height:1.85; }
+strong { color:var(--ink); font-weight:600; }
+ul,ol { color:var(--ink2); padding-left:20px; margin-bottom:14px; }
+li { margin-bottom:5px; line-height:1.75; }
+li strong { color:var(--ink); }
+
+/* ── TABLES ── */
+.tw { overflow-x:auto; margin:14px 0 24px; border:1px solid var(--line); }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+thead tr { background:var(--paper2); border-bottom:1px solid var(--line2); }
+th { padding:9px 14px; text-align:left; font-family:'DM Mono',monospace; font-size:9px; color:var(--gold); letter-spacing:2px; text-transform:uppercase; white-space:nowrap; }
+td { padding:9px 14px; color:var(--ink2); border-bottom:1px solid var(--line); vertical-align:top; line-height:1.6; }
+tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:var(--paper2); }
+
+/* ── CARDS ── */
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin:16px 0; }
+.card { background:#fff; border:1px solid var(--line); padding:20px; border-top:3px solid var(--line2); transition:border-top-color 0.2s; }
+.card:hover { border-top-color:var(--gold); }
+.card-label { font-family:'DM Mono',monospace; font-size:9px; color:var(--ink4); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+.card-title { font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--ink); margin-bottom:10px; }
+.card-body { font-size:12px; color:var(--ink3); line-height:1.75; }
+
+/* ── ROLE CARDS ── */
+.roles { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+.role-card { border:1px solid var(--line); padding:20px; background:#fff; }
+.role-name { font-family:'Cormorant Garamond',serif; font-size:20px; margin-bottom:4px; }
+.role-title { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.role-card.alex .role-name { color:#1a5c2e; }
+.role-card.alex .role-title { color:#4a8a5a; }
+.role-card.gleb .role-name { color:#1a2a5c; }
+.role-card.gleb .role-title { color:#4a5a8a; }
+.role-card.yulia .role-name { color:#7a2a1a; }
+.role-card.yulia .role-title { color:#aa4a3a; }
+.role-list { list-style:none; padding:0; }
+.role-list li { font-size:12px; color:var(--ink2); padding:4px 0; border-bottom:1px solid var(--paper2); display:flex; gap:8px; }
+.role-list li::before { content:'→'; color:var(--ink4); flex-shrink:0; }
+.role-list li:last-child { border-bottom:none; }
+
+/* ── PIPELINE / FUNNEL ── */
+.pipeline { margin:16px 0; }
+.pipe-step { margin-bottom:2px; cursor:pointer; }
+.pipe-row { display:flex; align-items:stretch; gap:0; }
+.pipe-num { width:36px; min-width:36px; font-family:'DM Mono',monospace; font-size:10px; color:var(--ink4); display:flex; align-items:center; justify-content:center; }
+.pipe-bar { flex:1; border:1px solid var(--line); background:#fff; padding:12px 16px; position:relative; overflow:hidden; transition:border-color 0.2s; }
+.pipe-step:hover .pipe-bar { border-color:var(--gold); }
+.pipe-fill { position:absolute; left:0; top:0; bottom:0; background:linear-gradient(90deg,rgba(196,131,42,0.1),transparent); border-right:2px solid rgba(196,131,42,0.3); }
+.pipe-inner { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:flex-start; }
+.pipe-name { font-size:13px; font-weight:600; color:var(--ink); margin-bottom:2px; }
+.pipe-who { font-family:'DM Mono',monospace; font-size:9px; color:var(--ink4); letter-spacing:1px; }
+.pipe-stat { font-family:'DM Mono',monospace; font-size:10px; color:var(--gold); text-align:right; white-space:nowrap; padding-top:2px; }
+.pipe-detail { display:none; padding:0 0 2px 36px; }
+.pipe-detail-inner { background:var(--paper2); border:1px solid var(--line); border-top:none; padding:14px 18px; font-size:12px; color:var(--ink2); line-height:1.8; }
+.pipe-step.open .pipe-detail { display:block; }
+
+/* ── CALLOUTS ── */
+.callout { border-left:3px solid var(--gold); background:rgba(139,105,20,0.05); padding:14px 18px; margin:18px 0; }
+.callout-label { font-family:'DM Mono',monospace; font-size:8px; color:var(--gold); letter-spacing:3px; text-transform:uppercase; margin-bottom:6px; }
+.callout p { font-size:13px; color:var(--ink); margin:0; line-height:1.75; }
+.callout-green { border-left-color:var(--green); background:rgba(26,92,46,0.04); }
+.callout-green .callout-label { color:var(--green); }
+.callout-blue { border-left-color:var(--blue); background:rgba(26,42,92,0.04); }
+.callout-blue .callout-label { color:var(--blue); }
+.callout-red { border-left-color:var(--red); background:rgba(122,26,26,0.04); }
+.callout-red .callout-label { color:var(--red); }
+
+/* ── CODE / TEMPLATE ── */
+.tpl { background:var(--ink); border-radius:2px; padding:18px 22px; font-family:'DM Mono',monospace; font-size:11px; color:#888; line-height:1.9; margin:14px 0; overflow-x:auto; white-space:pre-wrap; }
+.tpl .hl { color:#d4a060; }
+.tpl .gr { color:#6ddc94; }
+.tpl .rd { color:#dc6d6d; }
+.tpl .bl { color:#6d8adc; }
+.tpl .cm { color:#444; }
+
+/* ── TIMELINE ── */
+.tl { margin:18px 0; position:relative; }
+.tl::before { content:''; position:absolute; left:55px; top:0; bottom:0; width:1px; background:var(--line); }
+.tl-item { display:flex; gap:16px; margin-bottom:8px; }
+.tl-q { width:40px; min-width:40px; text-align:right; font-family:'DM Mono',monospace; font-size:9px; color:var(--gold); padding-top:14px; letter-spacing:1px; }
+.tl-dot { width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--gold); margin-top:13px; flex-shrink:0; position:relative; z-index:1; }
+.tl-content { flex:1; border:1px solid var(--line); background:#fff; padding:12px 16px; }
+.tl-title { font-size:13px; font-weight:600; color:var(--ink); margin-bottom:4px; }
+.tl-desc { font-size:11px; color:var(--ink3); margin-bottom:8px; line-height:1.6; }
+.tl-kpis { display:flex; gap:6px; flex-wrap:wrap; }
+.tl-kpi { font-family:'DM Mono',monospace; font-size:9px; padding:2px 8px; background:var(--paper2); border:1px solid var(--line); color:var(--ink3); }
+.tl-kpi span { color:var(--gold); }
+
+/* ── METRICS ── */
+.mrow { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; margin:14px 0; }
+.mbox { border:1px solid var(--line); background:#fff; padding:14px; text-align:center; }
+.mval { font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold); font-weight:300; margin-bottom:3px; }
+.mlbl { font-family:'DM Mono',monospace; font-size:9px; color:var(--ink4); letter-spacing:1px; text-transform:uppercase; }
+
+/* ── HOME ── */
+.home-hero { padding:40px 0 30px; border-bottom:1px solid var(--line); margin-bottom:36px; }
+.home-strap { font-family:'DM Mono',monospace; font-size:9px; color:var(--gold); letter-spacing:4px; text-transform:uppercase; margin-bottom:14px; }
+.home-h1 { font-family:'Cormorant Garamond',serif; font-size:52px; color:var(--ink); font-weight:300; line-height:1.05; margin-bottom:16px; }
+.home-h1 em { color:var(--accent); font-style:italic; }
+.home-desc { font-size:15px; color:var(--ink2); max-width:560px; line-height:1.85; }
+.home-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:28px; }
+.hg-item { border:1px solid var(--line); background:#fff; padding:16px 18px; cursor:pointer; transition:all 0.2s; display:flex; gap:14px; }
+.hg-item:hover { border-color:var(--gold); background:var(--paper2); }
+.hg-num { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--line2); font-weight:300; line-height:1; }
+.hg-title { font-size:12px; font-weight:600; color:var(--ink); margin-bottom:2px; }
+.hg-desc { font-size:11px; color:var(--ink3); line-height:1.4; }
+
+/* commission split */
+.split-visual { display:flex; gap:0; border:1px solid var(--line); overflow:hidden; margin:14px 0; }
+.split-half { flex:1; padding:20px; text-align:center; }
+.split-half:first-child { background:var(--paper2); border-right:1px solid var(--line); }
+.split-half:last-child { background:#fff; }
+.split-pct { font-family:'Cormorant Garamond',serif; font-size:42px; color:var(--gold); font-weight:300; }
+.split-who { font-family:'DM Mono',monospace; font-size:9px; color:var(--ink4); letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
+.split-what { font-size:11px; color:var(--ink3); margin-top:8px; line-height:1.5; }
+
+/* checklist */
+.checklist { margin:14px 0; }
+.cl-item { display:flex; gap:12px; padding:9px 14px; border-bottom:1px solid var(--line); align-items:flex-start; cursor:pointer; background:#fff; transition:background 0.15s; }
+.cl-item:hover { background:var(--paper2); }
+.cl-item:last-child { border-bottom:none; }
+.cl-box { width:16px; height:16px; border:1px solid var(--line2); flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; font-size:9px; transition:all 0.2s; }
+.cl-box.done { background:var(--green); border-color:var(--green); color:#fff; }
+.cl-who { font-family:'DM Mono',monospace; font-size:9px; padding:1px 6px; border-radius:2px; flex-shrink:0; font-weight:500; margin-top:2px; }
+.cl-who.alex { background:#e8f5ec; color:#1a5c2e; }
+.cl-who.gleb { background:#e8ecf5; color:#1a2a5c; }
+.cl-who.yulia { background:#f5e8e8; color:#7a1a1a; }
+.cl-who.all { background:#f5f0e8; color:#6a6a6a; }
+.cl-text { font-size:12px; color:var(--ink2); flex:1; line-height:1.6; }
+
+/* MENU TOGGLE */
+.menu-toggle { display:none; position:fixed; top:12px; left:12px; z-index:200; background:var(--ink); border:1px solid #333; color:#888; width:34px; height:34px; border-radius:2px; cursor:pointer; font-size:14px; align-items:center; justify-content:center; }
+
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--paper2); }
+::-webkit-scrollbar-thumb { background:var(--line2); border-radius:2px; }
+
+@media(max-width:860px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .menu-toggle{display:flex}
+  #content{padding:24px 18px 60px}
+  .roles,.cards{grid-template-columns:1fr}
+  .home-grid{grid-template-columns:1fr}
+  .home-h1{font-size:34px}
+  .split-visual{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<nav id="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">Joint Operations · 2025–2026</div>
+    <div class="sb-title">Team Playbook<br>Закрытие сделок</div>
+    <div class="sb-sub">SPI Dubai × Etagi Analytics</div>
+  </div>
+  <div class="team-strip">
+    <div class="tbadge alex">Александр</div>
+    <div class="tbadge gleb">Глеб</div>
+    <div class="tbadge yulia">Юлия</div>
+  </div>
+  <div class="sb-progress">
+    <div class="sp-label"><span>Прогресс изучения</span><span id="prog-pct">5%</span></div>
+    <div class="sp-bar"><div class="sp-fill" id="prog-fill" style="width:5%"></div></div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Старт</div>
+    <div class="nav-item active" onclick="show('home',this)"><span class="nav-tag">—</span><span class="nav-text">Обзор документа</span><span class="nav-check done" id="chk-home">✓</span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Модель работы</div>
+    <div class="nav-item" onclick="show('model',this)"><span class="nav-tag">01</span><span class="nav-text">Бизнес-модель и роли</span><span class="nav-check" id="chk-model"></span></div>
+    <div class="nav-item" onclick="show('revenue',this)"><span class="nav-tag">02</span><span class="nav-text">Как мы зарабатываем</span><span class="nav-check" id="chk-revenue"></span></div>
+    <div class="nav-item" onclick="show('markets',this)"><span class="nav-tag">03</span><span class="nav-text">Рынки и продукт</span><span class="nav-check" id="chk-markets"></span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Операционный процесс</div>
+    <div class="nav-item" onclick="show('flow',this)"><span class="nav-tag">04</span><span class="nav-text">Воронка сделки — SOP</span><span class="nav-check" id="chk-flow"></span></div>
+    <div class="nav-item" onclick="show('yulia',this)"><span class="nav-tag">05</span><span class="nav-text">Работа Юлии — триггеры</span><span class="nav-check" id="chk-yulia"></span></div>
+    <div class="nav-item" onclick="show('analytics',this)"><span class="nav-tag">06</span><span class="nav-text">Аналитический пакет</span><span class="nav-check" id="chk-analytics"></span></div>
+    <div class="nav-item" onclick="show('close',this)"><span class="nav-tag">07</span><span class="nav-text">Закрытие и комиссии</span><span class="nav-check" id="chk-close"></span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Стратегия</div>
+    <div class="nav-item" onclick="show('clients',this)"><span class="nav-tag">08</span><span class="nav-text">Типы клиентов — подход</span><span class="nav-check" id="chk-clients"></span></div>
+    <div class="nav-item" onclick="show('pitch',this)"><span class="nav-tag">09</span><span class="nav-text">Питч и материалы</span><span class="nav-check" id="chk-pitch"></span></div>
+    <div class="nav-item" onclick="show('roadmap',this)"><span class="nav-tag">10</span><span class="nav-text">Дорожная карта 12 мес.</span><span class="nav-check" id="chk-roadmap"></span></div>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-label">Старт</div>
+    <div class="nav-item" onclick="show('launch',this)"><span class="nav-tag">↑</span><span class="nav-text">Первые 30 дней — чеклист</span><span class="nav-check" id="chk-launch"></span></div>
+  </div>
+
+  <div class="sb-notes">
+    <div class="sn-label">Командные заметки</div>
+    <textarea class="sn-ta" id="notes-ta" placeholder="Заметки по сделкам, статусы, идеи..." oninput="saveNotes()"></textarea>
+    <button class="btn-exp" onclick="exportNotes()">↓ Экспорт заметок</button>
+  </div>
+</nav>
+
+<main id="main">
+  <div id="topbar">
+    <div class="tb-title" id="tb-title">Обзор документа</div>
+    <div class="tb-right">
+      <button class="tb-btn" onclick="prev()">← Назад</button>
+      <button class="tb-btn" onclick="next()">Вперёд →</button>
+      <button class="tb-btn done-btn" id="done-btn" onclick="markDone()">✓ Прочитано</button>
+    </div>
+  </div>
+
+  <div id="content">
+
+<!-- ══ HOME ══ -->
+<section class="section active" id="section-home">
+  <div class="home-hero">
+    <div class="home-strap">SPI Dubai × Etagi Analytics · Phuket · Bali · Dubai · Maldives · Zanzibar</div>
+    <div class="home-h1">Машина<br>закрытия <em>сделок</em></div>
+    <div class="home-desc">Операционный playbook для совместной работы трёх партнёров. Юлия приносит клиентов и объекты. Александр и Глеб готовят аналитику и закрывают. Комиссия делится 50/50. Платформа — инструмент поиска и убеждения.</div>
+  </div>
+
+  <div class="mrow">
+    <div class="mbox"><div class="mval">3</div><div class="mlbl">Партнёра</div></div>
+    <div class="mbox"><div class="mval">5</div><div class="mlbl">Рынков</div></div>
+    <div class="mbox"><div class="mval">50/50</div><div class="mlbl">Split</div></div>
+    <div class="mbox"><div class="mval">$1–20M</div><div class="mlbl">Тикет</div></div>
+    <div class="mbox"><div class="mval">12</div><div class="mlbl">Мес. план</div></div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Как читать документ</div>
+    <p>Навигация — через боковое меню. Кнопка <strong>✓ Прочитано</strong> отмечает раздел пройденным. Нажмите на любой шаг воронки чтобы увидеть детали. Заметки сохраняются в браузере. Документ работает офлайн — передавайте файлом.</p>
+  </div>
+
+  <div class="home-grid">
+    <div class="hg-item" onclick="show('model')"><div class="hg-num">01</div><div><div class="hg-title">Бизнес-модель и роли</div><div class="hg-desc">Кто что делает. Как соединяются три партнёра.</div></div></div>
+    <div class="hg-item" onclick="show('revenue')"><div class="hg-num">02</div><div><div class="hg-title">Как мы зарабатываем</div><div class="hg-desc">Комиссии, аналитика, структура дохода.</div></div></div>
+    <div class="hg-item" onclick="show('flow')"><div class="hg-num">04</div><div><div class="hg-title">Воронка сделки — SOP</div><div class="hg-desc">Пошаговый алгоритм от первого контакта до денег.</div></div></div>
+    <div class="hg-item" onclick="show('yulia')"><div class="hg-num">05</div><div><div class="hg-title">Работа Юлии</div><div class="hg-desc">Триггеры передачи клиента. Что и когда она делает.</div></div></div>
+    <div class="hg-item" onclick="show('analytics')"><div class="hg-num">06</div><div><div class="hg-title">Аналитический пакет</div><div class="hg-desc">Что готовят Александр и Глеб под каждый тип сделки.</div></div></div>
+    <div class="hg-item" onclick="show('launch')"><div class="hg-num">↑</div><div><div class="hg-title">Первые 30 дней</div><div class="hg-desc">Чеклист старта. Что сделать прямо сейчас.</div></div></div>
+  </div>
+</section>
+
+<!-- ══ 01 MODEL ══ -->
+<section class="section" id="section-model">
+  <div class="eyebrow">Раздел 01</div>
+  <div class="page-title">Бизнес-модель<br>и <em>роли</em></div>
+  <div class="page-sub">Три партнёра с разными активами. Один продукт на выходе — закрытая сделка с инвестором.</div>
+
+  <h2>Архитектура партнёрства</h2>
+  <p>Модель построена на принципе <strong>complementary assets</strong> — каждый партнёр приносит то, чего нет у других. Юлия — доступ к капиталу и объектам через SPI Dubai. Александр и Глеб — аналитическая инфраструктура, способность подготовить институциональный материал и закрыть сделку. Платформа — инструмент который делает аргументы убедительными.</p>
+
+  <div class="roles">
+    <div class="role-card alex">
+      <div class="role-name">Александр</div>
+      <div class="role-title">Analytics · Deal Structuring · Close</div>
+      <ul class="role-list">
+        <li>Общая стратегия и структурирование сделки</li>
+        <li>Investment Memo и финансовая модель</li>
+        <li>Переговоры с институциональными инвесторами</li>
+        <li>Юридическая структура (SPV, SHA)</li>
+        <li>Коммуникация с Legal (FRANK, DuensingKippen)</li>
+        <li>Контроль сделки от pitch до closing</li>
+      </ul>
+    </div>
+    <div class="role-card gleb">
+      <div class="role-name">Глеб</div>
+      <div class="role-title">Research · Data · Presentation</div>
+      <ul class="role-list">
+        <li>Market research и STR аналитика</li>
+        <li>Подготовка pitch deck и One Pager</li>
+        <li>Финансовые модели и сценарии доходности</li>
+        <li>Сравнительный анализ объектов</li>
+        <li>Data Room наполнение и поддержка</li>
+        <li>Квартальные отчёты для инвесторов</li>
+      </ul>
+    </div>
+    <div class="role-card yulia">
+      <div class="role-name">Юлия</div>
+      <div class="role-title">Deal Flow · Client Access · SPI Dubai</div>
+      <ul class="role-list">
+        <li>Доступ к русскоязычным HNW экспатам в Дубае</li>
+        <li>Institutional investors через сеть SPI</li>
+        <li>Девелоперы и собственники объектов</li>
+        <li>Первичный контакт и квалификация клиента</li>
+        <li>Передача клиента с брифом команде</li>
+        <li>Представление партнёрства клиенту</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Принцип разделения труда</h2>
+  <div class="tw"><table><thead><tr><th>Этап</th><th>Юлия</th><th>Александр</th><th>Глеб</th></tr></thead><tbody>
+    <tr><td><strong>Sourcing клиента</strong></td><td>Ведёт ✓</td><td>—</td><td>—</td></tr>
+    <tr><td><strong>Sourcing объекта</strong></td><td>Ведёт ✓</td><td>Поддержка</td><td>—</td></tr>
+    <tr><td><strong>Квалификация клиента</strong></td><td>Ведёт ✓</td><td>Консультирует</td><td>—</td></tr>
+    <tr><td><strong>Бриф → команде</strong></td><td>Передаёт ✓</td><td>Принимает</td><td>Принимает</td></tr>
+    <tr><td><strong>Аналитика объекта</strong></td><td>—</td><td>Контролирует</td><td>Ведёт ✓</td></tr>
+    <tr><td><strong>Pitch материалы</strong></td><td>—</td><td>Контролирует</td><td>Ведёт ✓</td></tr>
+    <tr><td><strong>Переговоры с инвестором</strong></td><td>Участвует</td><td>Ведёт ✓</td><td>—</td></tr>
+    <tr><td><strong>Юридическая структура</strong></td><td>—</td><td>Ведёт ✓</td><td>—</td></tr>
+    <tr><td><strong>Closing</strong></td><td>Участвует</td><td>Ведёт ✓</td><td>Поддержка</td></tr>
+    <tr><td><strong>Post-deal reporting</strong></td><td>—</td><td>Контролирует</td><td>Ведёт ✓</td></tr>
+  </tbody></table></div>
+
+  <div class="callout-blue callout">
+    <div class="callout-label">Ключевой принцип</div>
+    <p>Юлия никогда не должна объяснять финансовую модель или структуру сделки инвестору — это роль Александра. Её задача: создать доверие и передать человека в тот момент, когда он готов слушать. Александра и Глеба — превратить этот момент в закрытую сделку.</p>
+  </div>
+</section>
+
+<!-- ══ 02 REVENUE ══ -->
+<section class="section" id="section-revenue">
+  <div class="eyebrow">Раздел 02</div>
+  <div class="page-title">Как мы<br><em>зарабатываем</em></div>
+  <div class="page-sub">Три источника дохода. Два типа сделок. Одна механика распределения.</div>
+
+  <h2>Источник 1 — Брокерская комиссия (основной)</h2>
+  <p>При закрытии инвестиционной сделки команда получает брокерскую комиссию. Стандарт рынка: <strong>2–5% от суммы сделки</strong> для инвестиционных объектов на международных рынках. Юлия и команда Александра/Глеба делят её 50/50.</p>
+
+  <div class="split-visual">
+    <div class="split-half">
+      <div class="split-pct">50%</div>
+      <div class="split-who">Юлия · SPI Dubai</div>
+      <div class="split-what">За sourcing клиента, первичный контакт и представление партнёрства</div>
+    </div>
+    <div class="split-half">
+      <div class="split-pct">50%</div>
+      <div class="split-who">Александр + Глеб</div>
+      <div class="split-what">За аналитику, pitch материалы, переговоры и закрытие сделки</div>
+    </div>
+  </div>
+
+  <div class="tw"><table><thead><tr><th>Размер сделки</th><th>Комиссия 3%</th><th>50% Юлии</th><th>50% команде</th></tr></thead><tbody>
+    <tr><td>$1,000,000</td><td>$30,000</td><td>$15,000</td><td>$15,000</td></tr>
+    <tr><td>$2,000,000</td><td>$60,000</td><td>$30,000</td><td>$30,000</td></tr>
+    <tr><td>$5,000,000</td><td>$150,000</td><td>$75,000</td><td>$75,000</td></tr>
+    <tr><td>$10,000,000</td><td>$300,000</td><td>$150,000</td><td>$150,000</td></tr>
+    <tr><td>$20,000,000</td><td>$600,000</td><td>$300,000</td><td>$300,000</td></tr>
+  </tbody></table></div>
+
+  <div class="callout-green callout">
+    <div class="callout-label">Цель года</div>
+    <p>4–6 закрытых сделок по $1–5M = $120K–$450K брокерской комиссии на команду. Одна сделка $10M+ = $150K комиссии за одно закрытие. Фокус: качество и скорость закрытия, а не количество лидов.</p>
+  </div>
+
+  <h2>Источник 2 — Оплата за аналитику</h2>
+  <p>Отдельно от комиссии — оплата за подготовку аналитических материалов. Это может быть инициировано Юлией, девелопером, или непосредственно инвестором который хочет независимую оценку объекта.</p>
+  <div class="tw"><table><thead><tr><th>Продукт</th><th>Содержание</th><th>Прайс (ориентир)</th><th>Кто платит</th></tr></thead><tbody>
+    <tr><td><strong>Market Snapshot</strong></td><td>2–3 стр. обзор субрынка + STR данные + pipeline</td><td>$500–1,500</td><td>Инвестор / Юлия</td></tr>
+    <tr><td><strong>Object Analysis</strong></td><td>Полный анализ объекта: локация, доходность, риски, сравнимые сделки</td><td>$1,500–3,500</td><td>Инвестор / Девелопер</td></tr>
+    <tr><td><strong>Investment Memo</strong></td><td>Полный IM 15–25 стр. с финансовой моделью и сценариями</td><td>$3,000–8,000</td><td>Девелопер / Инвестор</td></tr>
+    <tr><td><strong>Market Report (custom)</strong></td><td>Кастомный отчёт по рынку для девелопера или FO</td><td>$2,000–6,000</td><td>Девелопер / FO</td></tr>
+    <tr><td><strong>Portfolio Review</strong></td><td>Оценка существующего портфеля + рекомендации</td><td>$3,000–8,000</td><td>Инвестор / FO</td></tr>
+  </tbody></table></div>
+
+  <h2>Источник 3 — JV / Co-investment доход</h2>
+  <p>По мере накопления трек-рекорда — возможность участвовать в сделках не только как брокер, но и как co-инвестор или deal sponsor. Это даёт <strong>carried interest</strong> (доля прибыли) при exit. Горизонт: начиная с 6–12 месяца при наличии первых закрытых сделок.</p>
+</section>
+
+<!-- ══ 03 MARKETS ══ -->
+<section class="section" id="section-markets">
+  <div class="eyebrow">Раздел 03</div>
+  <div class="page-title">Рынки<br>и <em>продукт</em></div>
+  <div class="page-sub">Пять рынков. Разные инвесторы под каждый. Одна платформа — пять аналитических модулей.</div>
+
+  <h2>География и целевой инвестор по рынку</h2>
+  <div class="tw"><table><thead><tr><th>Рынок</th><th>Типичный объект</th><th>Тикет</th><th>Целевой инвестор через Юлию</th><th>Почему сейчас</th></tr></thead><tbody>
+    <tr><td><strong>Phuket</strong></td><td>Boutique resort, villa complex, condo</td><td>$1–10M</td><td>Русскоязычные экспаты Дубай, Thai diaspora, Asian HNWI</td><td>RevPAR +23% Kamala YoY, supply gap в premium segment</td></tr>
+    <tr><td><strong>Bali</strong></td><td>Eco-villa, boutique hotel, land dev</td><td>$500K–5M</td><td>Европейские HNWI, Instagram-audience investors, lifestyle buyers</td><td>Переизбыток спроса при ограниченном supply в Canggu/Ubud</td></tr>
+    <tr><td><strong>Dubai</strong></td><td>Off-plan, serviced apartment, JV dev</td><td>$1–20M</td><td>GCC SFO/UHNWI — прямой доступ через SPI Dubai</td><td>Локальный рынок Юлии — нулевой friction доступ к покупателям</td></tr>
+    <tr><td><strong>Maldives</strong></td><td>Private island, overwater villa, resort stake</td><td>$5–50M</td><td>GCC FO, UHNWI, luxury lifestyle buyers</td><td>Ограниченный supply, ADR $1,000+/ночь, растущий GCC спрос</td></tr>
+    <tr><td><strong>Zanzibar</strong></td><td>Beachfront resort, lodge, development land</td><td>$1–15M</td><td>Ранние EM инвесторы, GCC Islamic investors, impact-fund buyers</td><td>Pre-mature market — вход до роста цен, Zanzibar airport expansion</td></tr>
+  </tbody></table></div>
+
+  <h2>Что платформа даёт по каждому рынку</h2>
+  <div class="cards">
+    <div class="card"><div class="card-label">Phuket</div><div class="card-title">120 отчётов + STR live</div><div class="card-body">AirDNA/Clearbnb/Airbitix интеграция. Permit registry мониторинг. Site selection methodology (100 участков → 3 финалиста). Верифицированная база GC (ITD, Sotech, Greystone).</div></div>
+    <div class="card"><div class="card-label">Bali</div><div class="card-title">STR аналитика + PT PMA</div><div class="card-body">Airbnb/STR данные по субрынкам Canggu, Seminyak, Ubud. Юридическая структура PT PMA через партнёров. Operator performance scoring.</div></div>
+    <div class="card"><div class="card-label">Dubai</div><div class="card-title">Синергия с SPI</div><div class="card-body">Аналитика дополняет продажи Юлии. RERA данные. Off-plan pipeline. Yield comparison vs. global alternatives. GCC investor psychology briefings.</div></div>
+    <div class="card"><div class="card-label">Maldives</div><div class="card-title">Resort финансовая модель</div><div class="card-body">ADR/RevPAR/NOI моделирование luxury resort. Lease structure analysis (государственная земля). Operator LOI negotiation support.</div></div>
+    <div class="card"><div class="card-label">Zanzibar</div><div class="card-title">EM risk & opportunity</div><div class="card-body">Country risk assessment. Land title due diligence. Tourism infrastructure pipeline. First-mover advantage analysis.</div></div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Главная ценность для клиента Юлии</div>
+    <p>Клиент Юлии покупает не просто объект — он получает <strong>независимое аналитическое обоснование</strong> почему именно этот объект, на этом рынке, в это время. Это то, чего не может дать ни один брокер. Именно поэтому 50/50 split справедлив: аналитика — это не "добавка", это половина причины почему клиент говорит да.</p>
+  </div>
+</section>
+
+<!-- ══ 04 FLOW / SOP ══ -->
+<section class="section" id="section-flow">
+  <div class="eyebrow">Раздел 04</div>
+  <div class="page-title">Воронка сделки —<br><em>SOP</em></div>
+  <div class="page-sub">Пошаговый алгоритм от первого звонка Юлии до перевода комиссии. Кто что делает на каждом этапе. Нажмите на шаг чтобы открыть детали.</div>
+
+  <div class="pipeline">
+
+    <div class="pipe-step" onclick="togglePipe(this)">
+      <div class="pipe-row">
+        <div class="pipe-num">1</div>
+        <div class="pipe-bar"><div class="pipe-fill" style="width:100%"></div>
+          <div class="pipe-inner">
+            <div><div class="pipe-name">Квалификация клиента</div><div class="pipe-who">ЮЛИЯ · SPI Dubai</div></div>
+            <div class="pipe-stat">День 1</div>
+          </div>
+        </div>
+      </div>
+      <div class="pipe-detail"><div class="pipe-detail-inner">
+        <strong>Что делает Юлия:</strong> Проводит первичный разговор с клиентом. Определяет три ключевых параметра:<br><br>
+        — <strong>Бюджет:</strong> До $1M / $1–5M / $5–20M / $20M+<br>
+        — <strong>Горизонт:</strong> Быстрый flip (1–2 года) / Rental yield (3–5 лет) / Долгосрочный (5–10 лет)<br>
+        — <strong>Мотивация:</strong> Доходность / Диверсификация / Lifestyle asset / Гражданство / Налоговая оптимизация<br><br>
+        <strong>Триггер передачи команде:</strong> Клиент имеет бюджет $1M+, конкретный интерес к одному из пяти рынков, и готов услышать аналитическое обоснование.<br><br>
+        <strong>Что НЕ делать Юлии:</strong> Не объяснять финансовую модель. Не называть конкретные цифры доходности без аналитики. Не давить на срочность.
+      </div></div>
+    </div>
+
+    <div class="pipe-step" onclick="togglePipe(this)">
+      <div class="pipe-row">
+        <div class="pipe-num">2</div>
+        <div class="pipe-bar"><div class="pipe-fill" style="width:85%"></div>
+          <div class="pipe-inner">
+            <div><div class="pipe-name">Бриф → команде</div><div class="pipe-who">ЮЛИЯ → АЛЕКСАНДР</div></div>
+            <div class="pipe-stat">День 1–2</div>
+          </div>
+        </div>
+      </div>
+      <div class="pipe-detail"><div class="pipe-detail-inner">
+        <strong>Юлия отправляет Александру бриф в установленном формате:</strong><br><br>
+        <div style="background:#1a1a1a;padding:12px 16px;border-radius:2px;font-family:'DM Mono',monospace;font-size:11px;color:#888;line-height:1.8;margin:8px 0">
+<span style="color:#d4a060">КЛИЕНТ:</span> [Имя / как обращаться]<br>
+<span style="color:#d4a060">БЮДЖЕТ:</span> [Конкретная сумма или диапазон]<br>
+<span style="color:#d4a060">РЫНОК:</span> [Phuket / Bali / Dubai / Maldives / Zanzibar]<br>
+<span style="color:#d4a060">ТИП ОБЪЕКТА:</span> [Вилла / Кондо / Отель / Земля / Другое]<br>
+<span style="color:#d4a060">ГОРИЗОНТ:</span> [Срок владения]<br>
+<span style="color:#d4a060">МОТИВАЦИЯ:</span> [Yield / Lifestyle / Диверсификация / Гражданство]<br>
+<span style="color:#d4a060">ОПЫТ:</span> [Есть ли опыт в RE / где уже инвестировал]<br>
+<span style="color:#d4a060">СРОЧНОСТЬ:</span> [Готов решать за X недель / присматривается]<br>
+<span style="color:#d4a060">ОСОБОЕ:</span> [Любая важная деталь о человеке]
+        </div>
+        <strong>Срок ответа Александра:</strong> Подтверждение получения бюджет в течение 4 часов. Предварительный план материалов — в течение 24 часов.
+      </div></div>
+    </div>
+
+    <div class="pipe-step" onclick="togglePipe(this)">
+      <div class="pipe-row">
+        <div class="pipe-num">3</div>
+        <div class="pipe-bar"><div class="pipe-fill" style="width:70%"></div>
+          <div class="pipe-inner">
+            <div><div class="pipe-name">Подготовка аналитики</div><div class="pipe-who">АЛЕКСАНДР + ГЛЕБ</div></div>
+            <div class="pipe-stat">День 2–5</div>
+          </div>
+        </div>
+      </div>
+      <div class="pipe-detail"><div class="pipe-detail-inner">
+        <strong>Глеб готовит аналитический пакет</strong> (детали в Разделе 06) под конкретный профиль клиента:<br><br>
+        — До $3M (HNWI): One Pager + Market Snapshot + 1–2 объекта с доходностью<br>
+        — $3–10M (UHNWI): Pitch Deck + Investment Memo + финансовая модель с 3 сценариями<br>
+        — $10M+ (FO/институциональный): Полный IM + Data Room + структурирование SPV/JV<br><br>
+        <strong>Александр параллельно:</strong> Определяет юридическую структуру сделки, проверяет объект на регуляторные риски, готовит term sheet draft если нужен.<br><br>
+        <strong>SLA:</strong> One Pager — 48 часов. Pitch Deck — 3 рабочих дня. Полный IM — 5–7 рабочих дней.
+      </div></div>
+    </div>
+
+    <div class="pipe-step" onclick="togglePipe(this)">
+      <div class="pipe-row">
+        <div class="pipe-num">4</div>
+        <div class="pipe-bar"><div class="pipe-fill" style="width:55%"></div>
+          <div class="pipe-inner">
+            <div><div class="pipe-name">Встреча с инвестором</div><div class="pipe-who">ЮЛИЯ + АЛЕКСАНДР</div></div>
+            <div class="pipe-stat">День 5–10</div>
+          </div>
+        </div>
+      </div>
+      <div class="pipe-detail"><div class="pipe-detail-inner">
+        <strong>Формат встречи зависит от географии:</strong><br>
+        — Клиент в Дубае: Юлия организует физическую встречу в офисе SPI или нейтральном месте. Александр — по видеосвязи или лично если возможно.<br>
+        — Клиент в другой стране: видеозвонок, Юлия вводит, Александр ведёт.<br><br>
+        <strong>Структура встречи (45 минут):</strong><br>
+        — 0–5 мин: Юлия представляет Александра (brief warm intro)<br>
+        — 5–15 мин: Александр задаёт уточняющие вопросы (слушает 60% времени)<br>
+        — 15–30 мин: Презентация конкретной возможности с аналитикой<br>
+        — 30–45 мин: Q&A, обработка возражений, следующий шаг<br><br>
+        <strong>Главное правило:</strong> Никогда не просить решения на первой встрече. Цель — получить конкретный следующий шаг: "Я пришлю вам доступ к Data Room. Давайте созвонимся через неделю."
+      </div></div>
+    </div>
+
+    <div class="pipe-step" onclick="togglePipe(this)">
+      <div class="pipe-row">
+        <div class="pipe-num">5</div>
+        <div class="pipe-bar"><div class="pipe-fill" style="width:40%"></div>
+          <div class="pipe-inner">
+            <div><div class="pipe-name">Data Room + Q&A</div><div class="pipe-who">ГЛЕБ + АЛЕКСАНДР</div></div>
+            <div class="pipe-stat">День 7–21</div>
+          </div>
+        </div>
+      </div>
+      <div class="pipe-detail"><div class="pipe-detail-inner">
+        <strong>Инвестор изучает материалы. Команда на связи.</strong><br><br>
+        — Data Room через Notion (клубные сделки) или Datasite (FO/institutional)<br>
+        — Александр отвечает на любой вопрос в течение <strong>24 часов максимум</strong><br>
+        — Если инвестор не заходит в DR 5+ дней → Юлия делает мягкий follow-up<br>
+        — Если инвестор активно изучает (3+ сессий, смотрит финансовую модель) → он серьёзен → переходим к шагу 6<br><br>
+        <strong>Типичные вопросы на этом этапе и как отвечать — см. Раздел 08 (Питч и материалы).</strong>
+      </div></div>
+    </div>
+
+    <div class="pipe-step" onclick="togglePipe(this)">
+      <div class="pipe-row">
+        <div class="pipe-num">6</div>
+        <div class="pipe-bar"><div class="pipe-fill" style="width:25%"></div>
+          <div class="pipe-inner">
+            <div><div class="pipe-name">Term Sheet / LOI</div><div class="pipe-who">АЛЕКСАНДР · Legal</div></div>
+            <div class="pipe-stat">День 15–30</div>
+          </div>
+        </div>
+      </div>
+      <div class="pipe-detail"><div class="pipe-detail-inner">
+        <strong>Когда инвестор говорит "интересно, что дальше?" — выдаём Term Sheet или LOI.</strong><br><br>
+        Для прямой покупки объекта: Letter of Intent (LOI) от покупателя продавцу + purchase agreement draft.<br>
+        Для club deal / SPV: Term Sheet с параметрами (тикет, доходность, структура, fees, exit).<br>
+        Для JV с девелопером: JV Term Sheet через Юлию как bridge к девелоперу.<br><br>
+        <strong>Юрист:</strong> FRANK Legal & Tax или DuensingKippen (Phuket). Для Dubai — партнёрская фирма через SPI.<br>
+        <strong>Срок подготовки Term Sheet:</strong> 2–3 рабочих дня.
+      </div></div>
+    </div>
+
+    <div class="pipe-step" onclick="togglePipe(this)">
+      <div class="pipe-row">
+        <div class="pipe-num">7</div>
+        <div class="pipe-bar"><div class="pipe-fill" style="width:12%"></div>
+          <div class="pipe-inner">
+            <div><div class="pipe-name">Closing + Комиссия</div><div class="pipe-who">ВСЕ ТРОЕ</div></div>
+            <div class="pipe-stat">День 30–90</div>
+          </div>
+        </div>
+      </div>
+      <div class="pipe-detail"><div class="pipe-detail-inner">
+        <strong>Closing — подписание SPA или SHA и перевод средств.</strong><br><br>
+        — Александр контролирует юридический процесс до конца<br>
+        — Юлия сопровождает клиента как trusted advisor<br>
+        — После подписания SPA → брокерская комиссия фиксируется в commission agreement<br>
+        — Комиссия делится 50/50 по факту получения<br><br>
+        <strong>После Closing:</strong><br>
+        — Welcome письмо инвестору от команды<br>
+        — Договорённость о quarterly updates<br>
+        — Запрос referral: "Если есть кто-то в вашей сети кому это может быть интересно..."<br><br>
+        <strong>Главное правило closing:</strong> Никаких сюрпризов. Всё обговорено до подписания.
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ 05 YULIA ══ -->
+<section class="section" id="section-yulia">
+  <div class="eyebrow">Раздел 05</div>
+  <div class="page-title">Работа Юлии —<br><em>триггеры и скрипты</em></div>
+  <div class="page-sub">Конкретные сценарии когда и как Юлия вводит партнёрство. Что говорит клиенту. Когда передаёт команде.</div>
+
+  <h2>Три типа ситуаций когда Юлия активирует команду</h2>
+
+  <h3>Ситуация A — Клиент хочет инвестировать за пределами ОАЭ</h3>
+  <p>Клиент SPI Dubai интересуется Phuket, Bali, Maldives, Zanzibar — рынками вне прямой компетенции SPI. Юлия говорит:</p>
+  <div class="tpl"><span class="gr">Юлия клиенту:</span>
+"У нас есть партнёрская аналитическая команда которая специализируется
+именно на этих рынках — они делают institutional-grade аналитику
+которую вы не найдёте у обычных брокеров. Это не просто презентация
+объекта — они показывают реальные STR данные, pipeline конкурентов,
+финансовую модель с тремя сценариями. Хотите я их подключу?
+Это для вас бесплатно — они работают на комиссионной основе
+только если сделка закрывается."</div>
+
+  <h3>Ситуация B — Инвестор просит независимое мнение об объекте</h3>
+  <p>Клиент уже смотрит какой-то объект (возможно через другого брокера) и хочет независимую оценку. Юлия:</p>
+  <div class="tpl"><span class="gr">Юлия клиенту:</span>
+"Я понимаю что вы хотите убедиться в цифрах. У меня есть
+партнёры которые делают именно такой независимый анализ —
+они не продают этот объект, они его оценивают. Это стоит
+$1,500–3,000 за полный отчёт — или бесплатно если вы
+в итоге закрываете сделку через нас. Дать им ваши материалы?"</div>
+
+  <h3>Ситуация C — Девелопер или собственник ищет инвестора</h3>
+  <p>К Юлии приходит девелопер с проектом и просит найти инвестора или co-developer. Юлия:</p>
+  <div class="tpl"><span class="gr">Юлия девелоперу:</span>
+"Мы работаем с аналитической платформой которая делает
+полный pre-investment пакет для привлечения инвесторов —
+от market research до структурирования сделки. Это сильно
+ускоряет процесс потому что у инвестора сразу есть ответы
+на все вопросы. Комиссия только при успешном привлечении.
+Пошлите мне детали проекта — я передам команде."</div>
+
+  <h2>Что Юлия говорит о команде — позиционирование</h2>
+  <div class="callout">
+    <div class="callout-label">Правильное представление партнёрства</div>
+    <p>"Это не просто аналитики. Это команда которая работает с institutional investors — они готовят те же материалы что делают для family offices и фондов. Для вас как частного инвестора это обычно недоступно. Через нас — это часть стандартного процесса."</p>
+  </div>
+
+  <h2>Чего Юлия НЕ делает</h2>
+  <ul>
+    <li><strong>Не называет конкретные IRR/доходности</strong> без аналитики от команды — это её защита от претензий</li>
+    <li><strong>Не объясняет юридическую структуру</strong> — "Об этом вам расскажет Александр, это его специализация"</li>
+    <li><strong>Не передаёт клиентов без брифа</strong> — команда должна знать минимальный профиль до первого контакта</li>
+    <li><strong>Не обещает эксклюзивность объекта</strong> без подтверждения от Александра</li>
+    <li><strong>Не ведёт переговоры о структуре сделки</strong> самостоятельно если клиент начинает задавать юридические/финансовые вопросы</li>
+  </ul>
+
+  <h2>Форма для передачи клиента — шаблон в WhatsApp/Telegram</h2>
+  <div class="tpl"><span class="hl">НОВЫЙ КЛИЕНТ</span> — передаю команде
+
+<span class="gr">Имя:</span> [Как обращаться]
+<span class="gr">Гражданство/резиденция:</span> [Откуда]
+<span class="gr">Бюджет:</span> [$___]
+<span class="gr">Рынок интереса:</span> [PHU / BAL / DXB / MDV / ZNZ]
+<span class="gr">Тип объекта:</span> [Вилла / Кондо / Отель / Земля]
+<span class="gr">Мотивация:</span> [Доходность / Lifestyle / Гражданство / Диверсификация]
+<span class="gr">Горизонт:</span> [Срок инвестиции]
+<span class="gr">Опыт в RE:</span> [Есть / Нет / Какой]
+<span class="gr">Срочность:</span> [Готов решать / Присматривается / Есть deadline]
+<span class="gr">Контакты:</span> [WhatsApp / Email]
+<span class="gr">Особое:</span> [Любая важная деталь — язык общения, культура, особые требования]
+
+<span class="cm">Следующий шаг: Александр берёт в работу в течение 24 часов.</span></div>
+</section>
+
+<!-- ══ 06 ANALYTICS ══ -->
+<section class="section" id="section-analytics">
+  <div class="eyebrow">Раздел 06</div>
+  <div class="page-title">Аналитический<br><em>пакет</em></div>
+  <div class="page-sub">Что готовит команда Александра и Глеба под каждый тип клиента. Стандарты, сроки, форматы.</div>
+
+  <h2>Три уровня пакета — под три сегмента</h2>
+
+  <h3>Уровень 1 — HNWI ($1M–$3M) · Срок 48 часов</h3>
+  <div class="tw"><table><thead><tr><th>Документ</th><th>Объём</th><th>Содержание</th><th>Кто готовит</th></tr></thead><tbody>
+    <tr><td><strong>One Pager</strong></td><td>1 стр.</td><td>Объект + локация + ключевые цифры + почему сейчас</td><td>Глеб</td></tr>
+    <tr><td><strong>Market Snapshot</strong></td><td>2–3 стр.</td><td>STR occupancy, RevPAR, pipeline в субрынке. Из платформы.</td><td>Глеб</td></tr>
+    <tr><td><strong>Financial Summary</strong></td><td>1 стр.</td><td>Projected yield, CoC, простая exit модель</td><td>Глеб + Александр</td></tr>
+  </tbody></table></div>
+
+  <h3>Уровень 2 — UHNWI ($3M–$10M) · Срок 3–4 дня</h3>
+  <div class="tw"><table><thead><tr><th>Документ</th><th>Объём</th><th>Содержание</th><th>Кто готовит</th></tr></thead><tbody>
+    <tr><td><strong>Pitch Deck</strong></td><td>12–15 сл.</td><td>Market thesis + object + financials + team + structure</td><td>Глеб</td></tr>
+    <tr><td><strong>Investment Memo</strong></td><td>10–20 стр.</td><td>Полный анализ: рынок, объект, финансы, риски, exit</td><td>Глеб + Александр</td></tr>
+    <tr><td><strong>Financial Model</strong></td><td>Excel</td><td>3 сценария (Bear/Base/Bull), IRR, CoC, MOIC, sensitivity</td><td>Глеб</td></tr>
+    <tr><td><strong>Risk Matrix</strong></td><td>1 стр.</td><td>5–7 рисков + как снимается каждый</td><td>Александр</td></tr>
+  </tbody></table></div>
+
+  <h3>Уровень 3 — FO / Institutional ($10M–$20M+) · Срок 5–7 дней</h3>
+  <div class="tw"><table><thead><tr><th>Документ</th><th>Объём</th><th>Содержание</th><th>Кто готовит</th></tr></thead><tbody>
+    <tr><td><strong>Teaser</strong></td><td>1 стр.</td><td>Executive summary для первого контакта</td><td>Глеб</td></tr>
+    <tr><td><strong>Full IM</strong></td><td>25–40 стр.</td><td>Institutional-grade memo: macro + market + object + financials + risks + team</td><td>Глеб + Александр</td></tr>
+    <tr><td><strong>Data Room</strong></td><td>Notion/Datasite</td><td>Legal docs, financial model, market reports, STR data</td><td>Глеб</td></tr>
+    <tr><td><strong>Structure Memo</strong></td><td>3–5 стр.</td><td>Юридическая структура: SPV, tax, ownership, exit rights</td><td>Александр + Legal</td></tr>
+    <tr><td><strong>IC Brief</strong></td><td>2 стр.</td><td>Готовый документ для Investment Committee FO</td><td>Александр</td></tr>
+  </tbody></table></div>
+
+  <h2>Стандарты качества</h2>
+  <div class="callout-red callout">
+    <div class="callout-label">Жёсткие правила</div>
+    <p><strong>Никаких выдуманных цифр доходности.</strong> Все данные из верифицированных источников: AirDNA, Clearbnb, CBRE, JLL, Knight Frank, RICS appraisal. Если данных нет — пишем "данные уточняются" а не ставим ориентировочную цифру.<br><br>
+    <strong>Никаких гарантий доходности.</strong> Все проекции — прогнозные, с указанием assumptions. "Projected IRR 18% при базовом сценарии" — правильно. "Гарантированные 18% годовых" — юридически опасно и профессионально неприемлемо.</p>
+  </div>
+
+  <h2>Источники данных по рынкам</h2>
+  <div class="tw"><table><thead><tr><th>Рынок</th><th>STR данные</th><th>Market reports</th><th>Legal/title</th></tr></thead><tbody>
+    <tr><td>Phuket</td><td>AirDNA, Clearbnb, Airbitix</td><td>CBRE Thailand, JLL Bangkok, Knight Frank Thailand</td><td>FRANK Legal, DuensingKippen</td></tr>
+    <tr><td>Bali</td><td>AirDNA, data.kemdikbud.go.id</td><td>JLL Indonesia, Colliers Jakarta</td><td>PT PMA через local counsel</td></tr>
+    <tr><td>Dubai</td><td>RERA data, AirDNA</td><td>CBRE Dubai, JLL Dubai, Cushman Dubai</td><td>Dubai Land Department, SPI network</td></tr>
+    <tr><td>Maldives</td><td>Ministry of Tourism data</td><td>JLL Hotels, Horwath HTL</td><td>Leasehold structure через local attorney</td></tr>
+    <tr><td>Zanzibar</td><td>Tanzania Tourism data</td><td>Emerging markets reports</td><td>Land title через local counsel</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ══ 07 CLOSE ══ -->
+<section class="section" id="section-close">
+  <div class="eyebrow">Раздел 07</div>
+  <div class="page-title">Закрытие<br>и <em>комиссии</em></div>
+  <div class="page-sub">Как формализовать комиссионные отношения. Как считать. Как получать.</div>
+
+  <h2>Фиксация партнёрства — документы</h2>
+  <p>До начала активной работы с клиентами необходимо подписать между Юлией и командой <strong>Co-Brokerage Agreement</strong> или <strong>Referral Agreement</strong>. Без этого документа разделение комиссии юридически не зафиксировано.</p>
+  <div class="callout-green callout">
+    <div class="callout-label">Минимальный набор документов для старта</div>
+    <p><strong>1. Co-Brokerage Agreement</strong> между Юлией (SPI Dubai или личное) и командой (Etagi Phuket или Singapore PTE). Фиксирует: 50/50 split, порядок выплаты, что считается "закрытой сделкой", dispute resolution.<br><br>
+    <strong>2. Client Brief Template</strong> — стандартная форма передачи клиента (шаблон в Разделе 05).<br><br>
+    <strong>3. Analytics Fee Agreement</strong> — отдельный документ для оплаты аналитики если она оплачивается клиентом/девелопером отдельно от комиссии.</p>
+  </div>
+
+  <h2>Когда и как фиксируется комиссия</h2>
+  <div class="tw"><table><thead><tr><th>Событие</th><th>Документ</th><th>Действие</th></tr></thead><tbody>
+    <tr><td>Клиент подписывает LOI / Reservation Agreement</td><td>Commission Agreement с девелопером/продавцом</td><td>Александр + Юлия подписывают вместе</td></tr>
+    <tr><td>Подписание SPA (Sale & Purchase Agreement)</td><td>Commission invoice</td><td>Выставляется счёт на полную комиссию</td></tr>
+    <tr><td>Получение комиссии на счёт</td><td>Внутренний расчёт 50/50</td><td>Перевод Юлии её доли в течение 5 рабочих дней</td></tr>
+  </tbody></table></div>
+
+  <h2>Типичные структуры выплаты комиссии по рынкам</h2>
+  <div class="tw"><table><thead><tr><th>Рынок</th><th>Кто платит комиссию</th><th>Стандартный % брокеру</th><th>Когда выплачивается</th></tr></thead><tbody>
+    <tr><td>Dubai (off-plan)</td><td>Девелопер</td><td>3–5% от цены</td><td>При подписании SPA + регистрации</td></tr>
+    <tr><td>Dubai (secondary)</td><td>Покупатель или продавец</td><td>2% от каждой стороны</td><td>При closing</td></tr>
+    <tr><td>Phuket</td><td>Продавец / Девелопер</td><td>3–5%</td><td>При подписании SPA или траншами</td></tr>
+    <tr><td>Bali</td><td>Продавец</td><td>3–5%</td><td>При closing, иногда 50% при LOI</td></tr>
+    <tr><td>Maldives</td><td>Девелопер / Продавец</td><td>3–5%</td><td>При подписании</td></tr>
+    <tr><td>Zanzibar</td><td>Девелопер</td><td>3–5%</td><td>При подписании + milestone</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ══ 08 CLIENTS ══ -->
+<section class="section" id="section-clients">
+  <div class="eyebrow">Раздел 08</div>
+  <div class="page-title">Типы клиентов —<br><em>подход</em></div>
+  <div class="page-sub">Разные люди принимают решения по-разному. Правильный подход к каждому типу — разница между закрытой и проваленной сделкой.</div>
+
+  <h2>Тип 1 — Русскоязычный экспат в Дубае ($1M–$5M)</h2>
+  <p><strong>Кто:</strong> Предприниматель или топ-менеджер переехавший в ОАЭ последние 2–4 года. Ищет диверсификацию от крипты/акций. Хочет "что-то настоящее". Часто мотивирован налоговой оптимизацией или паспортной программой.</p>
+  <div class="tw"><table><thead><tr><th>Параметр</th><th>Характеристика</th></tr></thead><tbody>
+    <tr><td>Как принимает решение</td><td>Сам + иногда звонит "своему юристу или другу". Быстро если понравился человек.</td></tr>
+    <tr><td>Главный страх</td><td>"Меня обманут" и "куплю то чего не стоит". Нужна прозрачность и independent validation.</td></tr>
+    <tr><td>Что убеждает</td><td>Конкретные цифры из независимых источников. Referral от знакомого. Видео с объекта.</td></tr>
+    <tr><td>Что отпугивает</td><td>Давление на скорость. Общие слова "рынок растёт". Красивые картинки без цифр.</td></tr>
+    <tr><td>Роль Юлии</td><td>Доверенное лицо. Он должен чувствовать что она "за него", а не "продаёт ему".</td></tr>
+    <tr><td>Пакет материалов</td><td>One Pager + Market Snapshot. Если зацепило — Financial Model.</td></tr>
+    <tr><td>Типичный срок решения</td><td>2–6 недель</td></tr>
+  </tbody></table></div>
+
+  <h2>Тип 2 — UHNWI (русскоязычный или GCC) ($5M–$20M)</h2>
+  <p><strong>Кто:</strong> Состоятельный человек с портфелем. Инвестировал раньше в разные классы активов. Работает с финансовым советником или имеет SFO-структуру. GCC-клиенты ценят личные отношения и репутацию рекомендующего.</p>
+  <div class="tw"><table><thead><tr><th>Параметр</th><th>Характеристика</th></tr></thead><tbody>
+    <tr><td>Как принимает решение</td><td>CIO / советник + он сам. Иногда IC из 2–3 человек семьи.</td></tr>
+    <tr><td>Главный страх</td><td>Выглядеть некомпетентно перед равными. Нельзя ошибиться публично.</td></tr>
+    <tr><td>Что убеждает</td><td>Институциональное качество материалов. Юридическая чистота. Referral от peer.</td></tr>
+    <tr><td>Что отпугивает</td><td>Любая непрозрачность. Нестандартные условия. Слишком быстрое давление.</td></tr>
+    <tr><td>Роль Юлии</td><td>Introducer + сопровождение. Её репутация — его гарантия. Она должна уже знать его лично.</td></tr>
+    <tr><td>Пакет материалов</td><td>Pitch Deck + Investment Memo + Financial Model + Risk Matrix</td></tr>
+    <tr><td>Типичный срок решения</td><td>4–12 недель</td></tr>
+  </tbody></table></div>
+
+  <h2>Тип 3 — Family Office ($10M–$20M+)</h2>
+  <p><strong>Кто:</strong> Профессиональная структура с CIO и IC. Принимает решения медленно и системно. Требует институциональный DD пакет. Часто имеет specific мандат — например "только hospitality в SEA" или "только Shariah-compliant".</p>
+  <div class="tw"><table><thead><tr><th>Параметр</th><th>Характеристика</th></tr></thead><tbody>
+    <tr><td>Как принимает решение</td><td>Formal IC. Champion внутри организации "продаёт" сделку команде.</td></tr>
+    <tr><td>Главный страх</td><td>Governance risk. "Кто несёт ответственность если что-то пойдёт не так?"</td></tr>
+    <tr><td>Что убеждает</td><td>Качество документации. Recognized legal firm в структуре. Audited financials.</td></tr>
+    <tr><td>Что отпугивает</td><td>Неполный DD пакет. Задержки с ответами. Нестандартные юридические структуры.</td></tr>
+    <tr><td>Роль Юлии</td><td>Introducer через SPI institutional network. Дальше ведёт Александр.</td></tr>
+    <tr><td>Пакет материалов</td><td>Full IM + Data Room + Structure Memo + IC Brief</td></tr>
+    <tr><td>Типичный срок решения</td><td>2–6 месяцев</td></tr>
+  </tbody></table></div>
+
+  <h2>Тип 4 — Девелопер ищет инвестора / co-developer</h2>
+  <p><strong>Кто:</strong> Девелопер с проектом которому нужен equity partner, co-developer, или institutional buyer. Часто не умеет упаковать проект в institutional-grade документы. Именно здесь ценность аналитики максимальна — вы готовите то, что девелопер не может сделать сам.</p>
+  <div class="tw"><table><thead><tr><th>Параметр</th><th>Характеристика</th></tr></thead><tbody>
+    <tr><td>Что нужно</td><td>Investment Memo + Pitch Deck + Data Room + Investor introduction</td></tr>
+    <tr><td>Бизнес-модель</td><td>Аналитика оплачивается девелопером ($3–8K) + success fee при закрытии</td></tr>
+    <tr><td>Роль Юлии</td><td>Sourcing девелоперов через SPI сеть или по рекомендации</td></tr>
+    <tr><td>Пакет материалов</td><td>Полный IM + синдикация через сеть инвесторов Юлии</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ══ 09 PITCH ══ -->
+<section class="section" id="section-pitch">
+  <div class="eyebrow">Раздел 09</div>
+  <div class="page-title">Питч<br>и <em>материалы</em></div>
+  <div class="page-sub">Ключевые правила убеждения. Как представлять платформу. Как обрабатывать типичные возражения.</div>
+
+  <h2>Как правильно представить платформу клиенту</h2>
+  <div class="callout-blue callout">
+    <div class="callout-label">Позиционирование — не брокер, а аналитический партнёр</div>
+    <p>Ошибка: "Мы поможем вам купить недвижимость на Пхукете."<br><br>
+    Правильно: "Мы предоставляем аналитику которую используют institutional investors — STR данные в реальном времени, permit pipeline, независимую оценку — и помогаем структурировать сделку так чтобы вы входили с максимально ясным пониманием рисков и доходности. Брокеры продают. Мы анализируем и структурируем."</p>
+  </div>
+
+  <h2>Топ-6 возражений и как отвечать</h2>
+  <div class="tw"><table><thead><tr><th>Возражение</th><th>Реальная причина</th><th>Правильный ответ</th></tr></thead><tbody>
+    <tr><td>"Мне нужно подумать"</td><td>Нет ясности по цифрам или есть незаданный вопрос</td><td>"Конечно. Что именно осталось неясным? Давайте я пришлю конкретный ответ сегодня."</td></tr>
+    <tr><td>"Это слишком рискованно"</td><td>Нет понимания как снимается конкретный риск</td><td>Показать Risk Matrix с конкретными mitigation по каждому пункту. Не говорить "это безопасно".</td></tr>
+    <tr><td>"У меня уже есть другое предложение"</td><td>Есть конкурент. Нужно дифференцироваться.</td><td>"Отлично. Хотите мы сделаем сравнительный анализ? Это займёт 48 часов и вы сможете принять информированное решение."</td></tr>
+    <tr><td>"Почему я должен доверять именно вам?"</td><td>Нет social proof / трек-рекорда</td><td>Referral от Юлии + конкретные данные платформы + "давайте начнём с небольшого — я покажу качество работы."</td></tr>
+    <tr><td>"Это слишком сложная структура"</td><td>Перегружен информацией. Объяснено неправильно.</td><td>Упростить: "Вы покупаете актив через компанию которая защищает ваши интересы. Это стандарт для таких сделок."</td></tr>
+    <tr><td>"Какой exit если захочу выйти?"</td><td>Боится потерять ликвидность</td><td>Показать конкретный transaction volume данного субрынка + исторические сроки продажи аналогичных объектов.</td></tr>
+  </tbody></table></div>
+
+  <h2>Золотые правила питча для команды</h2>
+  <ul>
+    <li><strong>Первая встреча — слушать 60%, говорить 40%.</strong> Лучший питч начинается с вопросов.</li>
+    <li><strong>Один конкретный инсайт > пяти общих тезисов.</strong> "RevPAR в Камала +23% YoY при pipeline +4%" убеждает сильнее чем "Пхукет активно растёт".</li>
+    <li><strong>Никогда не давить на решение.</strong> Давление убивает сделку на уровне $1M+. Давайте время и информацию.</li>
+    <li><strong>Всегда заканчивать конкретным следующим шагом.</strong> "Я пришлю вам доступ к Data Room к пятнице" — не "ну как вам, интересно?"</li>
+    <li><strong>Юлия = мягкость и доверие. Александр = экспертиза и структура.</strong> Не меняйте роли.</li>
+  </ul>
+</section>
+
+<!-- ══ 10 ROADMAP ══ -->
+<section class="section" id="section-roadmap">
+  <div class="eyebrow">Раздел 10</div>
+  <div class="page-title">Дорожная карта<br><em>12 месяцев</em></div>
+  <div class="page-sub">Квартальный план команды. Реалистичные цифры для операции которая стартует с нуля.</div>
+
+  <div class="mrow">
+    <div class="mbox"><div class="mval">4–8</div><div class="mlbl">Сделок / год</div></div>
+    <div class="mbox"><div class="mval">$1–5M</div><div class="mlbl">Средний тикет</div></div>
+    <div class="mbox"><div class="mval">3%</div><div class="mlbl">Комиссия</div></div>
+    <div class="mbox"><div class="mval">$60–200K</div><div class="mlbl">Доход команды</div></div>
+  </div>
+
+  <div class="tl" id="roadmap-tl"></div>
+</section>
+
+<!-- ══ LAUNCH ══ -->
+<section class="section" id="section-launch">
+  <div class="eyebrow">Старт</div>
+  <div class="page-title">Первые 30 дней —<br><em>чеклист</em></div>
+  <div class="page-sub">Что нужно сделать прямо сейчас чтобы машина заработала. Ответственный по каждому пункту.</div>
+
+  <div class="callout-green callout">
+    <div class="callout-label">Принцип первых 30 дней</div>
+    <p>Не готовиться к идеальному запуску — а начать движение. Первый клиент от Юлии покажет что работает, а что нужно доработать. Лучший способ обнаружить проблемы в процессе — пройти через него.</p>
+  </div>
+
+  <h3>Неделя 1 — Договорённости</h3>
+  <div class="checklist">
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who yulia">Юлия</span><div class="cl-text">Подписать Co-Brokerage Agreement с командой (50/50 split, условия выплаты)</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who alex">Александр</span><div class="cl-text">Подготовить и согласовать текст Co-Brokerage Agreement с Юлией</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who all">Все трое</span><div class="cl-text">Созвон-синхронизация: согласовать бриф-форму, SLA, коммуникационный канал (отдельный чат)</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who yulia">Юлия</span><div class="cl-text">Определить 3–5 первых потенциальных клиентов из существующей базы SPI которые "уже смотрят" за пределами ОАЭ</div></div>
+  </div>
+
+  <h3>Неделя 2 — Инфраструктура</h3>
+  <div class="checklist">
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who gleb">Глеб</span><div class="cl-text">Подготовить шаблоны: One Pager template + Pitch Deck template (10 слайдов) + Market Snapshot template</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who gleb">Глеб</span><div class="cl-text">Создать базовый Data Room на Notion: структура папок, placeholders для каждого рынка</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who alex">Александр</span><div class="cl-text">Подготовить стандартный Financial Model template (Excel) с тремя сценариями под resort-объект</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who yulia">Юлия</span><div class="cl-text">Подготовить короткое представление партнёрства — 3 предложения которые она говорит клиентам ("У меня есть партнёрская аналитическая команда...")</div></div>
+  </div>
+
+  <h3>Неделя 3 — Первый клиент</h3>
+  <div class="checklist">
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who yulia">Юлия</span><div class="cl-text">Передать первого квалифицированного клиента с заполненным брифом команде</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who gleb">Глеб</span><div class="cl-text">Подготовить аналитический пакет уровня 1 или 2 в течение 48–72 часов после получения брифа</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who alex">Александр</span><div class="cl-text">Провести первую встречу с клиентом (онлайн или лично). Записать feedback.</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who all">Все трое</span><div class="cl-text">Debriefing после первой встречи: что сработало, что улучшить в материалах, что уточнить в процессе</div></div>
+  </div>
+
+  <h3>Неделя 4 — Итерация</h3>
+  <div class="checklist">
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who all">Все трое</span><div class="cl-text">Еженедельный синхронный звонок: статус всех активных клиентов, новые лиды, блокеры</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who alex">Александр</span><div class="cl-text">Обновить шаблоны на основе реального опыта первого клиента</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who yulia">Юлия</span><div class="cl-text">Передать второй + третий лид. Цель: 3 активных клиента к концу первого месяца.</div></div>
+    <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-box">—</div><span class="cl-who alex">Александр</span><div class="cl-text">Настроить простой CRM трекер (Notion или таблица): имя клиента, статус, следующий шаг, ответственный</div></div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Целевые показатели первых 30 дней</div>
+    <p>3 активных клиента в воронке · 1 встреча с аналитическим пакетом · Co-Brokerage Agreement подписан · Шаблоны готовы · Еженедельный ритм синхронизации команды установлен</p>
+  </div>
+</section>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+const sections = ['home','model','revenue','markets','flow','yulia','analytics','close','clients','pitch','roadmap','launch'];
+const titles = {home:'Обзор документа',model:'01 · Бизнес-модель и роли',revenue:'02 · Как мы зарабатываем',markets:'03 · Рынки и продукт',flow:'04 · Воронка сделки — SOP',yulia:'05 · Работа Юлии',analytics:'06 · Аналитический пакет',close:'07 · Закрытие и комиссии',clients:'08 · Типы клиентов',pitch:'09 · Питч и материалы',roadmap:'10 · Дорожная карта',launch:'↑ Первые 30 дней'};
+let cur = 'home';
+const done = new Set(['home']);
+
+function show(id, navEl) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const sec = document.getElementById('section-'+id);
+  if(sec) sec.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(navEl){navEl.classList.add('active');}
+  else{document.querySelectorAll('.nav-item').forEach(n=>{if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'"))n.classList.add('active');});}
+  cur=id;
+  document.getElementById('tb-title').textContent=titles[id]||id;
+  const db=document.getElementById('done-btn');
+  if(done.has(id)){db.classList.add('done');db.textContent='✓ Прочитано';}
+  else{db.classList.remove('done');db.textContent='✓ Прочитано';}
+  if(id==='roadmap') renderRoadmap();
+  window.scrollTo(0,0);
+  if(window.innerWidth<860) document.getElementById('sidebar').classList.remove('open');
+}
+function next(){const i=sections.indexOf(cur);if(i<sections.length-1)show(sections[i+1]);}
+function prev(){const i=sections.indexOf(cur);if(i>0)show(sections[i-1]);}
+function markDone(){done.add(cur);document.getElementById('done-btn').classList.add('done');const c=document.getElementById('chk-'+cur);if(c){c.classList.add('done');c.textContent='✓';}updateProg();}
+function updateProg(){const p=Math.round(done.size/sections.length*100);document.getElementById('prog-pct').textContent=p+'%';document.getElementById('prog-fill').style.width=p+'%';}
+function togglePipe(el){el.classList.toggle('open');}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+function toggleCheck(el){el.querySelector('.cl-box').classList.toggle('done');el.querySelector('.cl-box').textContent=el.querySelector('.cl-box').classList.contains('done')?'✓':'—';}
+function saveNotes(){try{localStorage.setItem('tp_notes',document.getElementById('notes-ta').value);}catch(e){}}
+function exportNotes(){const v=document.getElementById('notes-ta').value;if(!v.trim()){alert('Нет заметок');return;}const b=new Blob(['Team Playbook — Заметки\n'+new Date().toLocaleDateString('ru')+'\n\n'+v],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='team_notes.txt';a.click();}
+
+const roadmapData=[
+  {q:'Q1',title:'Запуск машины',desc:'Co-Brokerage Agreement · Шаблоны готовы · Первые 3–5 клиентов от Юлии · Первая встреча с аналитическим пакетом',kpis:[{l:'Клиенты в воронке',v:'3–5'},{l:'Встречи',v:'3–6'},{l:'Цель close',v:'1–2'}]},
+  {q:'Q2',title:'Первые closes',desc:'Первые 2–3 закрытые сделки · Трек-рекорд · Итерация материалов · Расширение типов клиентов (UHNWI и первые FO)',kpis:[{l:'Closes',v:'2–3'},{l:'Комиссия команде',v:'$30–90K'},{l:'FO контакты',v:'2–3'}]},
+  {q:'Q3',title:'Масштабирование',desc:'FO сделки · Девелоперы платят за аналитику · Юлия активно синдицирует. Первый repeat-клиент (referral).',kpis:[{l:'Closes',v:'3–4'},{l:'Аналитика дохода',v:'$10–25K'},{l:'Repeat/referral',v:'1–2'}]},
+  {q:'Q4',title:'Системная работа',desc:'Стабильный поток от Юлии · Устоявшийся процесс · Рассмотреть расширение: второй брокер-партнёр, Bali или Zanzibar фокус',kpis:[{l:'Итого за год closes',v:'6–10'},{l:'Доход команды',v:'$120–300K'},{l:'NPS инвесторов',v:'high'}]}
+];
+function renderRoadmap(){const c=document.getElementById('roadmap-tl');if(!c||c.dataset.r)return;c.dataset.r='1';c.innerHTML=roadmapData.map(i=>`<div class="tl-item"><div class="tl-q">${i.q}</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-title">${i.title}</div><div class="tl-desc">${i.desc}</div><div class="tl-kpis">${i.kpis.map(k=>`<div class="tl-kpi">${k.l}: <span>${k.v}</span></div>`).join('')}</div></div></div>`).join('');}
+
+window.onload=function(){try{const n=localStorage.getItem('tp_notes');if(n)document.getElementById('notes-ta').value=n;}catch(e){}updateProg();};
+</script>
+</body>
+</html>
